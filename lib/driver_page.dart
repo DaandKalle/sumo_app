@@ -7,6 +7,9 @@ class DriverPage extends StatefulWidget{
 } 
 
 class _DriverPageState extends State<DriverPage>{
+  //this shows if the driver is sharing his gps location
+
+  bool isSharing = false;
   @override
   Widget build(BuildContext context){
     return Scaffold(
@@ -14,7 +17,12 @@ class _DriverPageState extends State<DriverPage>{
         title: Text('Driver Details'),
       ),
       body: Center(
-        child: ElevatedButton(onPressed: (){}, child: Text('Start')),
+        child: ElevatedButton(onPressed: (){
+          setState(() {
+            //flips this 
+            isSharing = !isSharing;
+          });
+        }, child: Text(isSharing?'Stop':'Start')),
       ),
     );
 
