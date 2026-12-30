@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-
+import 'vehicles_page.dart';
+import 'home_page.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -15,7 +16,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Sumo DR'),
+      home: const HomePage(),
     );
   }
 }
@@ -119,42 +120,3 @@ class Driverpage extends StatefulWidget{
   @override
   State<Driverpage> createState()=>_DriverPageState();
 }*/
-class VehiclesPage extends StatelessWidget{
-
-  final String junction;
-  final List<String> vehiclenames; 
-  //this .junction means this page will oopen only when we  pass a junction value and that is stored in the junction value above.
-  const VehiclesPage({required this.junction,required this.vehiclenames});
-  @override
-  Widget build(BuildContext context) {
-    // TODO: implement build
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text('Vehicles available at $junction'),
-      ),
-      /*
-      body: Align(
-        alignment: Alignment.centerLeft,
-        child: Column(
-          mainAxisAlignment: .center,
-          crossAxisAlignment: .start,
-          //THe mainaxis size min makes sure that the children take only the size they need
-          children: [
-          for (var j in junction)...[
-              InkWell(
-                onTap: () { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(j)));//this part adds the scafflod,
-                setState(() {
-                  selected = j;
-                });
-      */ 
-      body: Align(alignment: Alignment.centerLeft,
-      child: Column(children: [
-        if (vehiclenames.isEmpty)Text('No vehicles available'),
-        for(final v in vehiclenames)
-          Text(v)],),)
-    );
-  }
-} 
-
-//this is for the second push to check if it works 
