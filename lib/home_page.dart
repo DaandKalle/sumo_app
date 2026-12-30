@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'main.dart';
+import 'driver_page.dart';
+import 'passenger_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -12,8 +15,12 @@ class HomePage extends StatelessWidget {
         
         child: Column(
           children: [
-            ElevatedButton(onPressed: (){}, child: Text('Driver')),
-            ElevatedButton(onPressed: (){}, child: Text('Passenger'))
+            ElevatedButton(onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>DriverPage()));
+            }, child: Text('Driver')),
+            ElevatedButton(onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>MyHomePage(title: 'Junctions')));
+            }, child: Text('Passenger'))
           ],
         ),
 
