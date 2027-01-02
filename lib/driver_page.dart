@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:geolocator/geolocator.dart';
 
 class DriverPage extends StatefulWidget{
+  const DriverPage({super.key});
+
   @override
   State<DriverPage> createState()=> _DriverPageState();
 
@@ -17,7 +20,8 @@ class _DriverPageState extends State<DriverPage>{
         title: Text('Driver Details'),
       ),
       body: Center(
-        child: ElevatedButton(onPressed: (){
+        child: ElevatedButton(onPressed: ()async{
+          await Geolocator.requestPermission();
           setState(() {
             //flips this 
             isSharing = !isSharing;
